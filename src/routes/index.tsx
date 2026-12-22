@@ -1,23 +1,170 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CalendarCheck, Github, Linkedin, Mail, MessageSquareText, ShieldCheck, Users } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ChatPreview } from "../components/chat-preview";
+
+const title = "Doctor Desk — WhatsApp bookings for Indian clinics";
+const description =
+  "A hybrid WhatsApp assistant for Indian clinics: one-tap slot booking plus LLM-powered answers to everyday patient questions.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const features = [
+  {
+    icon: CalendarCheck,
+    title: "Interactive Slot Booking",
+    body: "Patients pick time windows (e.g., Morning 10–11 AM) in one tap — zero app downloads.",
+  },
+  {
+    icon: Users,
+    title: "Expected-Slot Capacity Guard",
+    body: "Prevents overbooking with capacity limits and clean handoff to the clinic desk when windows fill up.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "LLM-Powered Replies",
+    body: "Answers free-text questions on timings, fees, location, and rescheduling in plain language.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Built for Reliability",
+    body: "Deterministic state machine for bookings, webhook signature verification, and clear human handoff for complex cases.",
+  },
+];
+
+const contacts = [
+  { icon: Github, label: "GitHub", href: "https://github.com/Shivam0305-springdev/" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/shivamrao-java/" },
+  { icon: Mail, label: "Email", href: "mailto:m.shivamrao@gmail.com" },
+];
+
+function Eyebrow({ children }: { children: string }) {
+  return (
+    <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">{children}</p>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="mx-auto grid max-w-5xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:py-24">
+        <div>
+          <Eyebrow>WhatsApp assistant for clinics</Eyebrow>
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">
+            WhatsApp bookings for Indian clinics, without the reception chaos.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            A hybrid WhatsApp assistant combining one-tap interactive slot booking with LLM-powered
+            responses for everyday patient questions.
+          </p>
+        </div>
+        <ChatPreview />
+      </section>
+
+      <section id="how-it-helps" className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+          <Eyebrow>How It Helps</Eyebrow>
+          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
+            Less back-and-forth for the front desk. Fewer steps for patients.
+          </h2>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+            {features.map((f) => (
+              <article key={f.title} className="bg-card p-7">
+                <f.icon className="size-5 text-primary" aria-hidden="true" />
+                <h3 className="mt-5 text-base font-semibold">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="why" className="border-t border-border">
+        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:py-24">
+          <div>
+            <Eyebrow>Why This Project</Eyebrow>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              <span className="text-foreground">
+                Independent clinics in India lose hours every day
+              </span>{" "}
+              juggling overflowing WhatsApp chats, repeated timing and fee questions, and missed
+              calls.
+            </p>
+            <p>
+              Most patients won't download a separate clinic app — they already live on WhatsApp.
+            </p>
+            <p>
+              Doctor Desk exists to solve that real operational gap with simple, dependable
+              automation rather than bloated clinic software.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="vision" className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+          <Eyebrow>Vision</Eyebrow>
+          <blockquote className="mt-6 max-w-3xl border-l-2 border-primary pl-6 text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl">
+            Make clinic scheduling effortless for patients and predictable for doctors and
+            front-desk staff — starting lightweight, affordable, and reliable for independent
+            clinics in India, using the app patients already trust.
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="who" className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+          <Eyebrow>Who I Am</Eyebrow>
+          <div className="mt-8 flex flex-col gap-6 rounded-xl border border-border bg-card p-7 sm:flex-row sm:p-9">
+            <div
+              aria-hidden="true"
+              className="flex size-16 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-semibold text-accent-foreground"
+            >
+              SR
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-xl font-semibold tracking-tight">Shivam Rao</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Backend &amp; Full-Stack Engineer (Java, Spring Boot, AI Workflows)
+              </p>
+              <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+                I'm a software engineer building practical backend and AI-powered systems. I'm
+                building Doctor Desk solo with a focus on reliability, clean engineering, and
+                real-world clinic workflows.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-3">
+                {contacts.map((c) => (
+                  <li key={c.label}>
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <c.icon className="size-4" aria-hidden="true" />
+                      {c.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
