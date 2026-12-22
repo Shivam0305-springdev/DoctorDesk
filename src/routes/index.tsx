@@ -5,6 +5,7 @@ import {
   Linkedin,
   Mail,
   MessageSquareText,
+  Phone,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -52,6 +53,9 @@ const features = [
     body: "Deterministic state machine for bookings, webhook signature verification, and clear human handoff for complex cases.",
   },
 ];
+
+const PHONE_TEL = "+919883146865";
+const PHONE_DISPLAY = "+91 98831 46865";
 
 const contacts = [
   { icon: Github, label: "GitHub", href: "https://github.com/Shivam0305-springdev/" },
@@ -200,16 +204,47 @@ function Index() {
       </section>
 
       <section id="contact" className="border-t border-border">
-        <div className="mx-auto grid max-w-5xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:py-24">
-          <div>
-            <Eyebrow>Contact</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Get in touch</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Run a clinic, or curious about how Doctor Desk works? Send a note.
-            </p>
-          </div>
-          <div className="reveal-on-scroll rounded-xl border border-border bg-card p-7 sm:p-9">
-            <ContactForm />
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+          <div className="reveal-on-scroll relative overflow-hidden rounded-3xl bg-foreground p-6 text-background sm:p-10 md:p-12">
+            <div
+              aria-hidden="true"
+              className="glow animate-drift pointer-events-none absolute -top-48 -left-40 size-[34rem]"
+            />
+            <div className="relative grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-12">
+              <div className="flex flex-col">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                  Contact
+                </p>
+                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                  Let's talk about your clinic.
+                </h2>
+                <p className="mt-4 max-w-sm leading-relaxed text-background/70">
+                  Run a clinic, or curious about how Doctor Desk works? Send a note or call me
+                  directly.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3 md:mt-auto md:pt-10">
+                  <a
+                    href={`tel:${PHONE_TEL}`}
+                    className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+                  >
+                    <Phone
+                      className="size-4 transition-transform duration-200 group-hover:rotate-12"
+                      aria-hidden="true"
+                    />
+                    Call me
+                  </a>
+                  <a
+                    href={`tel:${PHONE_TEL}`}
+                    className="inline-flex items-center rounded-full border border-background/20 px-5 py-2.5 text-sm font-medium text-background/85 transition-colors hover:border-background/50 hover:text-background"
+                  >
+                    {PHONE_DISPLAY}
+                  </a>
+                </div>
+              </div>
+              <div className="rounded-2xl bg-card p-6 text-card-foreground shadow-xl sm:p-8">
+                <ContactForm />
+              </div>
+            </div>
           </div>
         </div>
       </section>

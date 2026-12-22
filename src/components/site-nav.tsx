@@ -5,13 +5,12 @@ const links = [
   { hash: "why", label: "Why This Project" },
   { hash: "vision", label: "Vision" },
   { hash: "who", label: "Who I Am" },
-  { hash: "contact", label: "Contact" },
 ] as const;
 
 export function SiteNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-4">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-7 gap-y-2 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-4">
         <Link
           to="/"
           className="text-base font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
@@ -20,7 +19,7 @@ export function SiteNav() {
         </Link>
         <nav
           aria-label="Main"
-          className="-mx-5 flex gap-5 overflow-x-auto px-5 text-sm text-muted-foreground sm:mx-0 sm:gap-7 sm:px-0"
+          className="order-3 -mx-5 flex w-[calc(100%_+_2.5rem)] items-center gap-5 overflow-x-auto px-5 text-sm text-muted-foreground sm:order-2 sm:mx-0 sm:ml-auto sm:w-auto sm:gap-7 sm:px-0"
         >
           {links.map((l) => (
             <Link
@@ -33,6 +32,13 @@ export function SiteNav() {
             </Link>
           ))}
         </nav>
+        <Link
+          to="/"
+          hash="contact"
+          className="order-2 ml-auto shrink-0 rounded-full bg-foreground px-4 py-1.5 text-sm font-medium whitespace-nowrap text-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-sm active:translate-y-0 sm:order-3 sm:ml-0"
+        >
+          Contact
+        </Link>
       </div>
     </header>
   );

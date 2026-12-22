@@ -86,6 +86,8 @@ export function ContactForm() {
             id="contact-name"
             name="name"
             autoComplete="name"
+            placeholder="Your name"
+            className="h-11 bg-background"
             maxLength={100}
             value={values.name}
             onChange={(e) => update("name", e.target.value)}
@@ -100,6 +102,8 @@ export function ContactForm() {
             name="email"
             type="email"
             autoComplete="email"
+            placeholder="you@clinic.com"
+            className="h-11 bg-background"
             maxLength={255}
             value={values.email}
             onChange={(e) => update("email", e.target.value)}
@@ -114,6 +118,8 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           rows={5}
+          placeholder="Tell me a little about your clinic or question"
+          className="resize-none bg-background"
           maxLength={2000}
           value={values.message}
           onChange={(e) => update("message", e.target.value)}
@@ -124,8 +130,9 @@ export function ContactForm() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button
           type="submit"
+          size="lg"
           disabled={status === "sending"}
-          className="group transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0"
+          className="group w-full rounded-full sm:w-auto transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0"
         >
           <Send
             className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
