@@ -7,6 +7,7 @@ import {
   Github,
   Linkedin,
   Mail,
+  MessageCircle,
   MessageSquareText,
   Phone,
   ShieldCheck,
@@ -22,6 +23,7 @@ import {
 } from "@/components/ui/accordion";
 import { ChatPreview } from "../components/chat-preview";
 import { ContactForm } from "../components/contact-form";
+import { DEMO_WHATSAPP_URL } from "../lib/contact";
 
 const title = "Doctor Desk — WhatsApp bookings for Indian clinics";
 const description =
@@ -154,6 +156,23 @@ const contacts = [
   { icon: Mail, label: "Email", href: "mailto:m.shivamrao@gmail.com" },
 ];
 
+function DemoButton() {
+  return (
+    <a
+      href={DEMO_WHATSAPP_URL}
+      target="_blank"
+      rel="noreferrer"
+      className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+    >
+      <MessageCircle
+        className="size-4 transition-transform duration-200 group-hover:scale-110"
+        aria-hidden="true"
+      />
+      Try a free demo
+    </a>
+  );
+}
+
 function Eyebrow({ children }: { children: string }) {
   return <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">{children}</p>;
 }
@@ -193,6 +212,13 @@ function Index() {
               </li>
             ))}
           </ul>
+          <div
+            style={{ animationDelay: "320ms" }}
+            className="animate-fade-up mt-8 flex flex-wrap items-center gap-x-5 gap-y-3"
+          >
+            <DemoButton />
+            <p className="text-sm text-muted-foreground">Opens a chat in your WhatsApp.</p>
+          </div>
         </div>
         <div style={{ animationDelay: "240ms" }} className="animate-fade-up">
           <ChatPreview />
@@ -410,9 +436,10 @@ function Index() {
                   directly.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3 md:mt-auto md:pt-10">
+                  <DemoButton />
                   <a
                     href={`tel:${PHONE_TEL}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+                    className="group inline-flex items-center gap-2 rounded-full border border-background/20 px-5 py-2.5 text-sm font-medium text-background transition-all duration-200 hover:-translate-y-0.5 hover:border-background/50 active:translate-y-0"
                   >
                     <Phone
                       className="size-4 transition-transform duration-200 group-hover:rotate-12"

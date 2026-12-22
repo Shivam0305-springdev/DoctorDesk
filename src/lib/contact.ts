@@ -4,6 +4,12 @@ import { z } from "zod";
 // While this is empty, the form opens the visitor's email app with the message filled in.
 export const CONTACT_ENDPOINT = "";
 
+// WhatsApp number the "Try a free demo" buttons open a chat with (digits only, country code first).
+export const DEMO_WHATSAPP_NUMBER = "919883146865";
+export const DEMO_WHATSAPP_URL = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi! I'd like to try the Doctor Desk demo.",
+)}`;
+
 export const CONTACT_EMAIL = "m.shivamrao@gmail.com";
 
 export const contactSchema = z.object({
