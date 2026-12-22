@@ -38,9 +38,12 @@ function PrivacyPolicy() {
     <article className="mx-auto max-w-2xl px-5 py-12 sm:px-8 md:py-16">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" />
+        <ArrowLeft
+          className="size-4 transition-transform duration-200 group-hover:-translate-x-1"
+          aria-hidden="true"
+        />
         Back to Home
       </Link>
 
@@ -48,8 +51,8 @@ function PrivacyPolicy() {
       <p className="mt-3 text-sm text-muted-foreground">Last updated: December 2026</p>
       <p className="mt-6 rounded-lg border border-border bg-card px-4 py-3 text-sm leading-relaxed text-muted-foreground">
         This is a draft policy for a showcase project. It describes how this website and the Doctor
-        Desk WhatsApp assistant are designed to handle information, and will be finalised before
-        any clinic uses the assistant with real patients.
+        Desk WhatsApp assistant are designed to handle information, and will be finalised before any
+        clinic uses the assistant with real patients.
       </p>
 
       <div className="mt-10">
@@ -72,8 +75,8 @@ function PrivacyPolicy() {
             explains how it handles it.
           </p>
           <p>
-            We record clicks and other actions for every visitor, unless your browser sends a
-            Global Privacy Control signal. We count basic visit statistics for every visitor: pages
+            We record clicks and other actions for every visitor, unless your browser sends a Global
+            Privacy Control signal. We count basic visit statistics for every visitor: pages
             visited, time on page, page speed and errors. This uses no cookies and doesn't identify
             you.
           </p>
@@ -120,8 +123,8 @@ function PrivacyPolicy() {
             language model provider to draft a reply.
           </p>
           <p>
-            Booking details are shared with the clinic the patient contacted. We do not sell
-            patient data, and we do not use it for advertising.
+            Booking details are shared with the clinic the patient contacted. We do not sell patient
+            data, and we do not use it for advertising.
           </p>
         </Section>
 

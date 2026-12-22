@@ -7,7 +7,7 @@ export function SiteFooter() {
         <p>© 2026 Doctor Desk. All rights reserved. Built by Shivam Rao in Pune, India.</p>
         <Link
           to="/privacy-policy"
-          className="shrink-0 text-foreground underline-offset-4 hover:underline"
+          className="shrink-0 text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
         >
           Privacy Policy
         </Link>

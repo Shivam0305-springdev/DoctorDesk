@@ -1,10 +1,23 @@
 import { Check, CheckCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
-function Bubble({ side, children, time }: { side: "in" | "out"; children: ReactNode; time: string }) {
+function Bubble({
+  side,
+  children,
+  time,
+  delay,
+}: {
+  side: "in" | "out";
+  children: ReactNode;
+  time: string;
+  delay: number;
+}) {
   const out = side === "out";
   return (
-    <div className={out ? "flex justify-end" : "flex justify-start"}>
+    <div
+      style={{ animationDelay: `${delay}ms` }}
+      className={"animate-fade-up flex " + (out ? "justify-end" : "justify-start")}
+    >
       <div
         className={
           "max-w-[82%] rounded-lg px-3 py-2 text-[13px] leading-snug shadow-xs " +
@@ -38,12 +51,15 @@ export function ChatPreview() {
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">Your Clinic</p>
-          <p className="text-[11px] opacity-80">online</p>
+          <p className="flex items-center gap-1.5 text-[11px] opacity-80">
+            <span className="size-1.5 rounded-full bg-primary-foreground motion-safe:animate-pulse" />
+            online
+          </p>
         </div>
       </div>
 
       <div className="space-y-2.5 px-3 py-4">
-        <div className="flex justify-start">
+        <div style={{ animationDelay: "500ms" }} className="animate-fade-up flex justify-start">
           <div className="max-w-[82%] overflow-hidden rounded-lg rounded-tl-xs bg-card text-[13px] leading-snug text-card-foreground shadow-xs">
             <p className="px-3 pt-2">Hello! Which time window works for your visit tomorrow?</p>
             <p className="px-3 pb-2 text-right text-[10px] text-muted-foreground">9:02 AM</p>
@@ -64,16 +80,16 @@ export function ChatPreview() {
           </div>
         </div>
 
-        <Bubble side="out" time="9:03 AM">
+        <Bubble side="out" time="9:03 AM" delay={1100}>
           10:00 – 11:00 AM
         </Bubble>
-        <Bubble side="in" time="9:03 AM">
+        <Bubble side="in" time="9:03 AM" delay={1700}>
           Booked. You're expected between 10:00 and 11:00 AM tomorrow.
         </Bubble>
-        <Bubble side="out" time="9:04 AM">
+        <Bubble side="out" time="9:04 AM" delay={2500}>
           Can I bring my mom?
         </Bubble>
-        <Bubble side="in" time="9:04 AM">
+        <Bubble side="in" time="9:04 AM" delay={3100}>
           Of course. One family member is welcome to come along with you.
         </Bubble>
       </div>

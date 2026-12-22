@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarCheck, Github, Linkedin, Mail, MessageSquareText, ShieldCheck, Users } from "lucide-react";
+import {
+  CalendarCheck,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquareText,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 import { ChatPreview } from "../components/chat-preview";
 
@@ -51,9 +59,7 @@ const contacts = [
 ];
 
 function Eyebrow({ children }: { children: string }) {
-  return (
-    <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">{children}</p>
-  );
+  return <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">{children}</p>;
 }
 
 function Index() {
@@ -61,28 +67,44 @@ function Index() {
     <>
       <section className="mx-auto grid max-w-5xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:py-24">
         <div>
-          <Eyebrow>WhatsApp assistant for clinics</Eyebrow>
-          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">
+          <div className="animate-fade-up">
+            <Eyebrow>WhatsApp assistant for clinics</Eyebrow>
+          </div>
+          <h1
+            style={{ animationDelay: "80ms" }}
+            className="animate-fade-up mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl"
+          >
             WhatsApp bookings for Indian clinics, without the reception chaos.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p
+            style={{ animationDelay: "160ms" }}
+            className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
+          >
             A hybrid WhatsApp assistant combining one-tap interactive slot booking with LLM-powered
             responses for everyday patient questions.
           </p>
         </div>
-        <ChatPreview />
+        <div style={{ animationDelay: "240ms" }} className="animate-fade-up">
+          <ChatPreview />
+        </div>
       </section>
 
       <section id="how-it-helps" className="border-t border-border">
         <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
           <Eyebrow>How It Helps</Eyebrow>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
+          <h2 className="reveal-on-scroll mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
             Less back-and-forth for the front desk. Fewer steps for patients.
           </h2>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+          <div className="reveal-on-scroll mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
             {features.map((f) => (
-              <article key={f.title} className="bg-card p-7">
-                <f.icon className="size-5 text-primary" aria-hidden="true" />
+              <article
+                key={f.title}
+                className="group bg-card p-7 transition-colors duration-300 hover:bg-accent"
+              >
+                <f.icon
+                  className="size-5 text-primary transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <h3 className="mt-5 text-base font-semibold">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
               </article>
@@ -96,7 +118,7 @@ function Index() {
           <div>
             <Eyebrow>Why This Project</Eyebrow>
           </div>
-          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+          <div className="reveal-on-scroll space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
               <span className="text-foreground">
                 Independent clinics in India lose hours every day
@@ -118,7 +140,7 @@ function Index() {
       <section id="vision" className="border-t border-border">
         <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
           <Eyebrow>Vision</Eyebrow>
-          <blockquote className="mt-6 max-w-3xl border-l-2 border-primary pl-6 text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl">
+          <blockquote className="reveal-on-scroll mt-6 max-w-3xl border-l-2 border-primary pl-6 text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl">
             Make clinic scheduling effortless for patients and predictable for doctors and
             front-desk staff — starting lightweight, affordable, and reliable for independent
             clinics in India, using the app patients already trust.
@@ -129,7 +151,7 @@ function Index() {
       <section id="who" className="border-t border-border">
         <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
           <Eyebrow>Who I Am</Eyebrow>
-          <div className="mt-8 flex flex-col gap-6 rounded-xl border border-border bg-card p-7 sm:flex-row sm:p-9">
+          <div className="reveal-on-scroll mt-8 flex flex-col gap-6 rounded-xl border border-border bg-card p-7 transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-md sm:flex-row sm:p-9">
             <div
               aria-hidden="true"
               className="flex size-16 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-semibold text-accent-foreground"
@@ -153,9 +175,12 @@ function Index() {
                       href={c.href}
                       target={c.href.startsWith("mailto:") ? undefined : "_blank"}
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+                      className="group inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-sm active:translate-y-0"
                     >
-                      <c.icon className="size-4" aria-hidden="true" />
+                      <c.icon
+                        className="size-4 transition-transform duration-200 group-hover:scale-110"
+                        aria-hidden="true"
+                      />
                       {c.label}
                     </a>
                   </li>
