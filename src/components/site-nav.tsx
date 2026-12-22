@@ -5,6 +5,7 @@ const links = [
   { hash: "why", label: "Why This Project" },
   { hash: "vision", label: "Vision" },
   { hash: "who", label: "Who I Am" },
+  { hash: "contact", label: "Contact" },
 ] as const;
 
 export function SiteNav() {

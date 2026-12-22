@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 
 - Static showcase site: no server functions, API routes, auth or database. Why: the owner wants an informational site only.
+- The contact form posts JSON to the external address in `src/lib/contact.ts`; never add an in-project endpoint for it. Why: the owner supplies their own endpoint.
 - Shared nav and footer live in `src/components` and are rendered once in `src/routes/__root.tsx`. Why: every page shows both.
 - Fonts are self-hosted: files in `public/fonts`, `@font-face` in `src/styles.css`, never remote links. Why: no third-party requests, which the privacy policy relies on.

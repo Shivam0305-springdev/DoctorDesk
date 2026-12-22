@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { ChatPreview } from "../components/chat-preview";
+import { ContactForm } from "../components/contact-form";
 
 const title = "Doctor Desk — WhatsApp bookings for Indian clinics";
 const description =
@@ -194,6 +195,21 @@ function Index() {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="border-t border-border">
+        <div className="mx-auto grid max-w-5xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:py-24">
+          <div>
+            <Eyebrow>Contact</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Get in touch</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Run a clinic, or curious about how Doctor Desk works? Send a note.
+            </p>
+          </div>
+          <div className="reveal-on-scroll rounded-xl border border-border bg-card p-7 sm:p-9">
+            <ContactForm />
           </div>
         </div>
       </section>

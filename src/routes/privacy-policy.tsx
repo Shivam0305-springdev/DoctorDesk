@@ -59,8 +59,9 @@ function PrivacyPolicy() {
         <Section heading="Information We Collect">
           <h3>This showcase website</h3>
           <p>
-            This website is informational. It has no forms, accounts or sign-in, and we don't ask
-            for or collect personal data through it.
+            This website is informational. It has no accounts or sign-in. The only personal data it
+            handles is what you choose to send through the contact form: your name, email address
+            and message, which are used only to reply to you.
           </p>
           <p>
             The site uses Lovable's built-in visitor analytics. It uses no cookies, stores nothing

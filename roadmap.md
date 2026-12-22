@@ -1,5 +1,6 @@
 # Roadmap
 
 - [x] Background movement and watermark
-- [ ] Sitemap (waiting on the site's public address; none exists until the site is published or a domain is named)
-- [ ] Contact form (waiting on where messages should go; storing them needs Lovable Cloud, which the brief ruled out)
+- [ ] Sitemap (waiting on the site's public address; Shivam will give it later)
+- [x] Contact form (built)
+- [ ] Connect the contact form to Shivam's endpoint (waiting on its address; until then it opens the visitor's email app)
