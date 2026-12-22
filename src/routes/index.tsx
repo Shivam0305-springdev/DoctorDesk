@@ -137,8 +137,15 @@ function Index() {
         </div>
       </section>
 
-      <section id="vision" className="border-t border-border">
-        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+      <section id="vision" className="relative overflow-hidden border-t border-border">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="animate-float-spin pointer-events-none absolute top-1/2 -right-16 -mt-40 size-80 fill-primary opacity-[0.06] sm:right-8"
+        >
+          <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />
+        </svg>
+        <div className="relative mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
           <Eyebrow>Vision</Eyebrow>
           <blockquote className="reveal-on-scroll mt-6 max-w-3xl border-l-2 border-primary pl-6 text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl">
             Make clinic scheduling effortless for patients and predictable for doctors and

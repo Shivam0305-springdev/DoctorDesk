@@ -187,6 +187,63 @@
   }
 }
 
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-6rem, 4rem, 0) scale(1.15);
+  }
+}
+
+@keyframes float-spin {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-1.5rem) rotate(12deg);
+  }
+}
+
+/* Faint dot pattern that fades out towards the bottom of the screen. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 16%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Soft round glow in the accent colour. */
+@utility glow {
+  border-radius: 9999px;
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent
+  );
+}
+
+@utility animate-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+}
+
+@utility animate-drift-reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drift 28s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@utility animate-float-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-spin 14s ease-in-out infinite alternate;
+  }
+}
+
 /* One-shot entrance on page load; stagger with an inline animationDelay. */
 @utility animate-fade-up {
   @media (prefers-reduced-motion: no-preference) {
