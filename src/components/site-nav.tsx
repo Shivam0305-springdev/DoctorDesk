@@ -2,9 +2,11 @@ import { Link } from "@tanstack/react-router";
 
 const links = [
   { hash: "how-it-helps", label: "How It Helps" },
+  { hash: "why-ai", label: "Why AI" },
   { hash: "why", label: "Why This Project" },
   { hash: "vision", label: "Vision" },
   { hash: "who", label: "Who I Am" },
+  { hash: "faq", label: "FAQ" },
 ] as const;
 
 export function SiteNav() {
@@ -19,7 +21,7 @@ export function SiteNav() {
         </Link>
         <nav
           aria-label="Main"
-          className="order-3 -mx-5 flex w-[calc(100%_+_2.5rem)] items-center gap-5 overflow-x-auto px-5 text-sm text-muted-foreground sm:order-2 sm:mx-0 sm:ml-auto sm:w-auto sm:gap-7 sm:px-0"
+          className="order-3 -mx-5 flex w-[calc(100%_+_2.5rem)] items-center gap-5 overflow-x-auto px-5 text-sm text-muted-foreground sm:order-2 sm:mx-0 sm:ml-auto sm:w-auto sm:px-0 lg:gap-7"
         >
           {links.map((l) => (
             <Link

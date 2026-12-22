@@ -1,15 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   CalendarCheck,
+  Check,
+  Cog,
+  Headset,
   Github,
   Linkedin,
   Mail,
   MessageSquareText,
   Phone,
   ShieldCheck,
+  Sparkles,
   Users,
 } from "lucide-react";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { ChatPreview } from "../components/chat-preview";
 import { ContactForm } from "../components/contact-form";
 
@@ -57,6 +67,87 @@ const features = [
 const PHONE_TEL = "+919883146865";
 const PHONE_DISPLAY = "+91 98831 46865";
 
+const highlights = ["No app to download", "One-tap time windows", "Human handoff built in"];
+
+const steps = [
+  {
+    title: "Patient messages the clinic",
+    body: "They write to the clinic's WhatsApp number, the same way they already do today.",
+  },
+  {
+    title: "They tap a time window",
+    body: "The assistant replies with tappable windows, such as Morning 10–11 AM. One tap picks one.",
+  },
+  {
+    title: "Capacity is checked",
+    body: "If the window has room, the visit is confirmed. If it is full, the chat is handed to the clinic desk.",
+  },
+  {
+    title: "Questions get answered",
+    body: "Timings, fees, location and rescheduling are answered in plain language. Anything complex goes to a person.",
+  },
+];
+
+const division = [
+  {
+    icon: Sparkles,
+    label: "Handled by AI",
+    title: "Everyday questions",
+    points: [
+      "Understands free-text questions in the patient's own words",
+      "Answers on timings, fees, location and rescheduling",
+      "Replies in plain language, at any hour",
+    ],
+  },
+  {
+    icon: Cog,
+    label: "Handled by fixed rules",
+    title: "Bookings and capacity",
+    points: [
+      "A deterministic state machine runs every booking",
+      "Capacity limits stop a window from being overbooked",
+      "Webhook signatures are verified before a message is processed",
+    ],
+  },
+  {
+    icon: Headset,
+    label: "Handed to people",
+    title: "Anything complex",
+    points: [
+      "Full windows go to the clinic desk",
+      "Complex cases get a clear human handoff",
+      "Staff stay in charge of the exceptions",
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "Do patients need to install anything?",
+    a: "No. Everything happens inside WhatsApp, which patients already use. There is no separate clinic app to download.",
+  },
+  {
+    q: "What happens when a time window is full?",
+    a: "The capacity guard stops further bookings for that window and hands the conversation to the clinic desk, so nobody is double-booked.",
+  },
+  {
+    q: "What kind of questions can it answer?",
+    a: "Everyday ones: clinic timings, fees, location and rescheduling. Patients can ask in their own words rather than picking from a menu.",
+  },
+  {
+    q: "Does the AI decide who gets an appointment?",
+    a: "No. Bookings run on a deterministic state machine with fixed capacity limits. The AI only handles free-text questions.",
+  },
+  {
+    q: "What if the assistant can't help?",
+    a: "Complex cases are handed off to a person at the clinic, clearly and early, instead of the assistant guessing.",
+  },
+  {
+    q: "Who is Doctor Desk for?",
+    a: "Independent clinics in India that manage appointments over WhatsApp and phone calls and want that to be calmer and more predictable.",
+  },
+];
+
 const contacts = [
   { icon: Github, label: "GitHub", href: "https://github.com/Shivam0305-springdev/" },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/shivamrao-java/" },
@@ -88,6 +179,20 @@ function Index() {
             A hybrid WhatsApp assistant combining one-tap interactive slot booking with LLM-powered
             responses for everyday patient questions.
           </p>
+          <ul
+            style={{ animationDelay: "240ms" }}
+            className="animate-fade-up mt-8 flex flex-wrap gap-2"
+          >
+            {highlights.map((h) => (
+              <li
+                key={h}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-sm text-muted-foreground"
+              >
+                <Check className="size-3.5 text-primary" aria-hidden="true" />
+                {h}
+              </li>
+            ))}
+          </ul>
         </div>
         <div style={{ animationDelay: "240ms" }} className="animate-fade-up">
           <ChatPreview />
@@ -112,6 +217,64 @@ function Index() {
                 />
                 <h3 className="mt-5 text-base font-semibold">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+          <Eyebrow>How It Works</Eyebrow>
+          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
+            From first message to confirmed visit, inside one chat.
+          </h2>
+          <ol className="reveal-on-scroll mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.title} className="group border-t border-border pt-5">
+                <span className="text-sm font-semibold text-primary tabular-nums transition-colors">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-3 text-base font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="why-ai" className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+          <Eyebrow>Why AI</Eyebrow>
+          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
+            AI for the conversation. Fixed rules for the booking.
+          </h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Patients don't write in menu options. They ask things in their own words, at any hour. A
+            language model is the right tool for understanding that, and the wrong tool for deciding
+            who gets a slot. Doctor Desk uses each where it is strongest.
+          </p>
+          <div className="reveal-on-scroll mt-10 grid gap-5 md:grid-cols-3">
+            {division.map((d) => (
+              <article
+                key={d.title}
+                className="group rounded-xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground transition-transform duration-300 group-hover:scale-110">
+                  <d.icon className="size-5" aria-hidden="true" />
+                </div>
+                <p className="mt-5 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  {d.label}
+                </p>
+                <h3 className="mt-1 text-base font-semibold">{d.title}</h3>
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                  {d.points.map((p) => (
+                    <li key={p} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
+                      <Check className="mt-1 size-3.5 text-primary" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
@@ -157,6 +320,11 @@ function Index() {
             front-desk staff — starting lightweight, affordable, and reliable for independent
             clinics in India, using the app patients already trust.
           </blockquote>
+          <p className="reveal-on-scroll mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Doctor Desk is my first step into this field. The bigger vision is to{" "}
+            <span className="text-foreground">empower Indian healthcare IT</span>: practical,
+            dependable software built around how clinics really work.
+          </p>
         </div>
       </section>
 
@@ -200,6 +368,25 @@ function Index() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="faq" className="border-t border-border">
+        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:py-24">
+          <div>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Common questions</h2>
+          </div>
+          <Accordion type="single" collapsible className="reveal-on-scroll">
+            {faqs.map((f) => (
+              <AccordionItem key={f.q} value={f.q}>
+                <AccordionTrigger className="text-left text-base">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 
