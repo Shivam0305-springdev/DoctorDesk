@@ -269,9 +269,13 @@
 
   html {
     scroll-padding-top: 5rem;
+    overflow-x: clip;
   }
 
   body {
+    min-width: 280px;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);

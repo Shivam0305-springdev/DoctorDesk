@@ -47,7 +47,7 @@ function PrivacyPolicy() {
         Back to Home
       </Link>
 
-      <h1 className="mt-8 text-4xl font-semibold tracking-tight">Privacy Policy</h1>
+      <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Privacy Policy</h1>
       <p className="mt-3 text-sm text-muted-foreground">Last updated: December 2026</p>
       <p className="mt-6 rounded-lg border border-border bg-card px-4 py-3 text-sm leading-relaxed text-muted-foreground">
         This is a draft policy for a showcase project. It describes how this website and the Doctor

@@ -150,7 +150,7 @@ export function ChatPreview() {
         type="button"
         onClick={() => setPlaying((p) => !p)}
         aria-label={playing ? "Pause chat demo" : "Play chat demo"}
-        className="absolute top-3.5 right-3 flex size-8 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground transition-colors hover:bg-primary-foreground/30 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:outline-hidden"
+        className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground transition-colors hover:bg-primary-foreground/30 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:outline-hidden"
       >
         {playing ? (
           <Pause className="size-3.5" aria-hidden="true" />

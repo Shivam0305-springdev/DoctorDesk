@@ -162,7 +162,7 @@ function DemoButton() {
       href={DEMO_WHATSAPP_URL}
       target="_blank"
       rel="noreferrer"
-      className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+      className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
     >
       <MessageCircle
         className="size-4 transition-transform duration-200 group-hover:scale-110"
@@ -187,7 +187,7 @@ function Index() {
           </div>
           <h1
             style={{ animationDelay: "80ms" }}
-            className="animate-fade-up mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl"
+            className="animate-fade-up mt-5 text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl"
           >
             WhatsApp bookings for Indian clinics, without the reception chaos.
           </h1>
@@ -439,19 +439,13 @@ function Index() {
                   <DemoButton />
                   <a
                     href={`tel:${PHONE_TEL}`}
-                    className="group inline-flex items-center gap-2 rounded-full border border-background/20 px-5 py-2.5 text-sm font-medium text-background transition-all duration-200 hover:-translate-y-0.5 hover:border-background/50 active:translate-y-0"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-background/20 px-5 py-2.5 text-sm font-medium text-background transition-all duration-200 hover:-translate-y-0.5 hover:border-background/50 active:translate-y-0"
                   >
                     <Phone
                       className="size-4 transition-transform duration-200 group-hover:rotate-12"
                       aria-hidden="true"
                     />
                     Call me
-                  </a>
-                  <a
-                    href={`tel:${PHONE_TEL}`}
-                    className="inline-flex items-center rounded-full border border-background/20 px-5 py-2.5 text-sm font-medium text-background/85 transition-colors hover:border-background/50 hover:text-background"
-                  >
-                    {PHONE_DISPLAY}
                   </a>
                 </div>
               </div>
