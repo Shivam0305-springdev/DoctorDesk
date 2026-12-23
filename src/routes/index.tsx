@@ -67,7 +67,7 @@ const features = [
 ];
 
 const PHONE_TEL = "+919883146865";
-const PHONE_DISPLAY = "+91 98831 46865";
+// const PHONE_DISPLAY = "+91 98831 46865";
 
 const highlights = ["No app to download", "One-tap time windows", "Human handoff built in"];
 
