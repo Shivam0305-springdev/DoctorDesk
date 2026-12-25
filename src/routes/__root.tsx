@@ -9,6 +9,8 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { AuthProvider } from "../lib/auth";
 
 import appCss from "../styles.css?url";
 import { SiteBackdrop } from "../components/site-backdrop";
@@ -130,18 +132,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isPortal = pathname.startsWith("/portal") || pathname === "/login";
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="flex min-h-screen flex-col">
-        <SiteBackdrop />
-        <SiteNav />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <SiteFooter />
-      </div>
+      <AuthProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <div className="flex min-h-screen flex-col">
+          <SiteBackdrop />
+          {isPortal ? null : <SiteNav />}
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          {isPortal ? null : <SiteFooter />}
+        </div>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
