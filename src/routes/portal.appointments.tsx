@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api/client";
 import type { AppointmentStatus } from "@/lib/api/types";
+import { expectedTime, perPatientMinutes } from "@/lib/api/slots";
 import { useAuth } from "@/lib/auth";
 import { Empty, ErrorText, Field, inputCls, Loading, PageHeader, Panel, StatusBadge, todayIso } from "@/components/portal/bits";
 
@@ -43,7 +44,7 @@ function Appointments() {
                   <li key={a.id} className="grid gap-3 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                     <div>
                       <p className="font-medium text-foreground">#{a.queuePosition} {a.patientName} <span className="ml-1 text-sm font-normal text-muted-foreground">{a.windowLabel}</span></p>
-                      <p className="text-sm text-muted-foreground">{a.patientPhone} · {a.source === "WHATSAPP" ? "WhatsApp" : a.source === "WALK_IN" ? "Walk-in" : "Portal"}</p>
+                      <p className="text-sm text-muted-foreground">{a.patientPhone} · {a.source === "WHATSAPP" ? "WhatsApp" : a.source === "WALK_IN" ? "Walk-in" : "Portal"} · {a.expectedTimeNote}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={a.status} />
@@ -79,8 +80,9 @@ function WalkInForm({ doctors, onDone }: { doctors: { id: string; name: string }
         <Field label="Phone"><Input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" /></Field>
         <Field label="Doctor"><select className={inputCls} value={doctorId} onChange={(e) => { setDoctorId(e.target.value); setSlotId(""); }}>{doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></Field>
         <Field label="Time window"><select className={inputCls} value={slotId} onChange={(e) => setSlotId(e.target.value)}>
-          {(slots.data ?? []).map((s) => <option key={s.id} value={s.id} disabled={s.closed || s.bookedCount >= s.capacity}>{s.label} ({s.bookedCount}/{s.capacity}{s.bookedCount >= s.capacity ? " full" : ""})</option>)}
+          {(slots.data ?? []).map((s) => <option key={s.id} value={s.id} disabled={s.closed || s.bookedCount >= s.capacity}>{s.label} ({s.bookedCount}/{s.capacity}{s.bookedCount >= s.capacity ? " full" : `, next #${s.bookedCount + 1} expected ~${expectedTime(s.start, s.end, s.capacity, s.bookedCount + 1)}`})</option>)}
         </select></Field>
+        {(() => { const s = (slots.data ?? []).find((x) => x.id === (slotId || slots.data?.[0]?.id)); return s && s.bookedCount < s.capacity ? <p className="text-sm text-muted-foreground sm:col-span-2">Queue #{s.bookedCount + 1} of {s.capacity} · {perPatientMinutes(s.start, s.end, s.capacity)} mins/patient · expected ~{expectedTime(s.start, s.end, s.capacity, s.bookedCount + 1)} (subject to queue)</p> : null; })()}
         {error ? <p className="text-sm text-destructive sm:col-span-2">{error}</p> : null}
         <Button type="submit" disabled={create.isPending} className="min-h-11 sm:col-span-2">{create.isPending ? "Adding…" : "Book walk-in"}</Button>
       </form>
