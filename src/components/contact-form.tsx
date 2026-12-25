@@ -16,7 +16,7 @@ import {
 type Field = keyof ContactMessage;
 type Status = "idle" | "sending" | "sent" | "email" | "error";
 
-const empty: ContactMessage = { name: "", email: "", message: "" };
+const empty: ContactMessage = { name: "", email: "", clinicName: "", city: "", whatsapp: "", dailyPatients: "", message: "" };
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactMessage>(empty);
@@ -110,6 +110,29 @@ export function ContactForm() {
             {...describedBy("email")}
           />
           {fieldError("email")}
+        </div>
+      </div>
+
+      <div className="grid items-start gap-5 sm:grid-cols-2">
+        <div className="grid gap-2">
+          <Label htmlFor="contact-clinic">Clinic name</Label>
+          <Input id="contact-clinic" name="clinicName" autoComplete="organization" placeholder="Your clinic" className="h-11 bg-background" maxLength={120} value={values.clinicName} onChange={(e) => update("clinicName", e.target.value)} {...describedBy("clinicName")} />
+          {fieldError("clinicName")}
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="contact-city">City</Label>
+          <Input id="contact-city" name="city" autoComplete="address-level2" placeholder="e.g. Kolkata" className="h-11 bg-background" maxLength={80} value={values.city} onChange={(e) => update("city", e.target.value)} {...describedBy("city")} />
+          {fieldError("city")}
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="contact-whatsapp">WhatsApp number</Label>
+          <Input id="contact-whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder="+91 …" className="h-11 bg-background" maxLength={20} value={values.whatsapp} onChange={(e) => update("whatsapp", e.target.value)} {...describedBy("whatsapp")} />
+          {fieldError("whatsapp")}
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="contact-patients">Patients per day</Label>
+          <Input id="contact-patients" name="dailyPatients" inputMode="numeric" placeholder="e.g. 40" className="h-11 bg-background" maxLength={20} value={values.dailyPatients} onChange={(e) => update("dailyPatients", e.target.value)} {...describedBy("dailyPatients")} />
+          {fieldError("dailyPatients")}
         </div>
       </div>
       <div className="grid gap-2">

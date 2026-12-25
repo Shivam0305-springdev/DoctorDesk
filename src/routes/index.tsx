@@ -27,7 +27,7 @@ import { DEMO_WHATSAPP_URL } from "../lib/contact";
 
 const title = "Doctor Desk — WhatsApp bookings for Indian clinics";
 const description =
-  "A hybrid WhatsApp assistant for Indian clinics: one-tap slot booking plus LLM-powered answers to everyday patient questions.";
+  "A hybrid WhatsApp assistant for Indian clinics: one-tap slot booking with human handoff today, and AI answers to everyday patient questions on the roadmap.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,8 +56,8 @@ const features = [
   },
   {
     icon: MessageSquareText,
-    title: "LLM-Powered Replies",
-    body: "Answers free-text questions on timings, fees, location, and rescheduling in plain language.",
+    title: "AI Replies (Coming Soon)",
+    body: "AI answers to free-text questions on timings, fees and location are on the roadmap. Today, anything beyond booking goes to your front desk.",
   },
   {
     icon: ShieldCheck,
@@ -85,20 +85,20 @@ const steps = [
     body: "If the window has room, the visit is confirmed. If it is full, the chat is handed to the clinic desk.",
   },
   {
-    title: "Questions get answered",
-    body: "Timings, fees, location and rescheduling are answered in plain language. Anything complex goes to a person.",
+    title: "Questions reach a person",
+    body: "Anything beyond booking is handed to your front desk today. AI answers for everyday questions are coming next.",
   },
 ];
 
 const division = [
   {
     icon: Sparkles,
-    label: "Handled by AI",
+    label: "AI, coming soon",
     title: "Everyday questions",
     points: [
-      "Understands free-text questions in the patient's own words",
-      "Answers on timings, fees, location and rescheduling",
-      "Replies in plain language, at any hour",
+      "Will understand free-text questions in the patient's own words",
+      "Will answer on timings, fees and location",
+      "Until then, questions go straight to your front desk",
     ],
   },
   {
@@ -134,11 +134,11 @@ const faqs = [
   },
   {
     q: "What kind of questions can it answer?",
-    a: "Everyday ones: clinic timings, fees, location and rescheduling. Patients can ask in their own words rather than picking from a menu.",
+    a: "Booking happens in one tap today. Free-text questions go to your front desk for now; AI answers for timings, fees and location are on the roadmap.",
   },
   {
     q: "Does the AI decide who gets an appointment?",
-    a: "No. Bookings run on a deterministic state machine with fixed capacity limits. The AI only handles free-text questions.",
+    a: "No. Bookings run on a deterministic state machine with fixed capacity limits. AI, when it arrives, will only handle free-text questions — never bookings.",
   },
   {
     q: "What if the assistant can't help?",
@@ -195,8 +195,8 @@ function Index() {
             style={{ animationDelay: "160ms" }}
             className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
           >
-            A hybrid WhatsApp assistant combining one-tap interactive slot booking with LLM-powered
-            responses for everyday patient questions.
+            A WhatsApp assistant combining one-tap interactive slot booking with human handoff
+            today — and AI responses for everyday patient questions on the roadmap.
           </p>
           <ul
             style={{ animationDelay: "240ms" }}
@@ -273,7 +273,7 @@ function Index() {
         <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
           <Eyebrow>Why AI</Eyebrow>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
-            AI for the conversation. Fixed rules for the booking.
+            Fixed rules for the booking. AI for the conversation, coming next.
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Patients don't write in menu options. They ask things in their own words, at any hour. A

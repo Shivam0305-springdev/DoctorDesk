@@ -42,9 +42,17 @@ export function SiteNav() {
         </nav>
 
         <Link
+          to="/login"
+          className="ml-auto flex min-h-11 shrink-0 items-center rounded-full border border-border px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:bg-accent lg:ml-0"
+          onClick={() => setMenuOpen(false)}
+        >
+          Clinic login
+        </Link>
+
+        <Link
           to="/"
           hash="contact"
-          className="ml-auto flex min-h-11 shrink-0 items-center rounded-full bg-foreground px-4 text-sm font-medium whitespace-nowrap text-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-sm active:translate-y-0 lg:ml-0"
+          className="flex min-h-11 shrink-0 items-center rounded-full bg-foreground px-4 text-sm font-medium whitespace-nowrap text-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-sm active:translate-y-0 lg:ml-0"
           onClick={() => setMenuOpen(false)}
         >
           Contact
