@@ -36,7 +36,9 @@ function SettingsPage() {
               <Field label="Address"><Input disabled={readOnly} value={form.address} onChange={(e) => set({ address: e.target.value })} /></Field>
               <Field label="Phone"><Input disabled={readOnly} value={form.phone} onChange={(e) => set({ phone: e.target.value })} /></Field>
               <Field label="Consultation fee"><Input disabled={readOnly} value={form.fee} onChange={(e) => set({ fee: e.target.value })} /></Field>
+              <Field label="Default minutes per patient"><Input type="number" min={1} max={120} disabled={readOnly} value={form.slotDurationMins} onChange={(e) => set({ slotDurationMins: Number(e.target.value) })} /></Field>
               <Field label="Timezone"><Input disabled value={form.timezone} /></Field>
+              <p className="text-sm text-muted-foreground sm:col-span-2">Clinic default slot duration. Each doctor can override it on Schedule &amp; slots; window capacity = window minutes ÷ minutes per patient.</p>
               <div className="sm:col-span-2"><Field label="Services"><Textarea disabled={readOnly} value={form.services} onChange={(e) => set({ services: e.target.value })} rows={2} /></Field></div>
             </div>
           </Panel>

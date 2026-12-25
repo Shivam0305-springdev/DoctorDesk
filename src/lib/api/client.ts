@@ -34,7 +34,7 @@ const httpApi: Api = {
   walkIn: (input) => post("/api/appointments/walk-in", input),
   doctors: () => req("/api/doctors"),
   schedule: (doctorId) => req(`/api/doctors/${doctorId}/schedule`),
-  saveSchedule: (doctorId, windows) => req(`/api/doctors/${doctorId}/schedule`, { method: "PUT", body: JSON.stringify({ windows }) }),
+  saveSchedule: (doctorId, windows, consultMins) => req(`/api/doctors/${doctorId}/schedule`, { method: "PUT", body: JSON.stringify({ windows, consultMins }) }),
   slots: (doctorId, from, to) => req(`/api/slots?doctorId=${doctorId}&from=${from}&to=${to}`),
   updateSlot: (id, p) => patch(`/api/slots/${id}`, p),
   unavailability: () => req("/api/unavailability"),
