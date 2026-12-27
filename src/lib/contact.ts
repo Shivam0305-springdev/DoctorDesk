@@ -5,9 +5,9 @@ import { z } from "zod";
 export const CONTACT_ENDPOINT = "";
 
 // WhatsApp number the "Try a free demo" buttons open a chat with (digits only, country code first).
-export const DEMO_WHATSAPP_NUMBER = "919883146865";
+export const DEMO_WHATSAPP_NUMBER = "917384736823";
 export const DEMO_WHATSAPP_URL = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi! I'd like to try the Doctor Desk demo.",
+  "Hi!",
 )}`;
 
 export const CONTACT_EMAIL = "m.shivamrao@gmail.com";
